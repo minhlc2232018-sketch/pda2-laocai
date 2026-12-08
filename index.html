@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>Hệ thống Quản lý Dự án Đầu tư Công (V9.2 Mobile) — Phòng Dự án 2 Lào Cai</title>
+  <title>Hệ thống Quản lý Dự án Đầu tư Công (V9.3 Mobile) — Phòng Dự án 2 Lào Cai</title>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://unpkg.com">
@@ -73,7 +73,7 @@
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
-  <div id="root"><div id="boot-loader" style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;width:100%;"><div style="font-size:17px;font-weight:800;color:#fbbf24;line-height:1.35;">BAN QLDA ĐTXD TỈNH LÀO CAI — PHÒNG DỰ ÁN 2</div><div id="boot-status" style="margin-top:8px;font-size:13px;color:#cbd5e1;">Đang khởi động Hệ thống (V9.2 Siêu nhẹ Di động &amp; Máy tính)...</div><div style="margin-top:14px;height:6px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;"><div id="boot-bar" style="height:100%;width:15%;background:#fbbf24;transition:width 0.2s ease;"></div></div><div id="boot-actions" style="margin-top:14px;"></div></div></div></div>
+  <div id="root"><div id="boot-loader" style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;width:100%;"><div style="font-size:17px;font-weight:800;color:#fbbf24;line-height:1.35;">BAN QLDA ĐTXD TỈNH LÀO CAI — PHÒNG DỰ ÁN 2</div><div id="boot-status" style="margin-top:8px;font-size:13px;color:#cbd5e1;">Đang khởi động Hệ thống (V9.3 Siêu nhẹ Di động &amp; Máy tính)...</div><div style="margin-top:14px;height:6px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;"><div id="boot-bar" style="height:100%;width:15%;background:#fbbf24;transition:width 0.2s ease;"></div></div><div id="boot-actions" style="margin-top:14px;"></div></div></div></div>
 
   <script data-pda2-keep="true">
     window.__PDA2_CLOUD_BRIDGE__ = null;
@@ -399,7 +399,7 @@ if (!keep) sc.remove();
 const rootClone = docClone.querySelector('#root');
 if (rootClone) {
 rootClone.innerHTML =
-'<div id="boot-loader" style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;width:100%;"><div style="font-size:17px;font-weight:800;color:#fbbf24;line-height:1.35;">BAN QLDA ĐTXD TỈNH LÀO CAI — PHÒNG DỰ ÁN 2</div><div id="boot-status" style="margin-top:8px;font-size:13px;color:#cbd5e1;">Đang khởi động Hệ thống (V9.2 Siêu nhẹ Di động &amp; Máy tính)...</div><div style="margin-top:14px;height:6px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;"><div id="boot-bar" style="height:100%;width:15%;background:#fbbf24;transition:width 0.2s ease;"></div></div><div id="boot-actions" style="margin-top:14px;"></div></div></div>';
+'<div id="boot-loader" style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;width:100%;"><div style="font-size:17px;font-weight:800;color:#fbbf24;line-height:1.35;">BAN QLDA ĐTXD TỈNH LÀO CAI — PHÒNG DỰ ÁN 2</div><div id="boot-status" style="margin-top:8px;font-size:13px;color:#cbd5e1;">Đang khởi động Hệ thống (V9.3 Siêu nhẹ Di động &amp; Máy tính)...</div><div style="margin-top:14px;height:6px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;"><div id="boot-bar" style="height:100%;width:15%;background:#fbbf24;transition:width 0.2s ease;"></div></div><div id="boot-actions" style="margin-top:14px;"></div></div></div>';
 }
 const rawDoc = '<!DOCTYPE html>\n' + docClone.outerHTML;
 return rawDoc.replace(
@@ -1300,7 +1300,7 @@ directAllocated > yearlyAllocated
 const srcMode = project?.disbursementSource || 'auto';
 let cumulativeDisbursed = 0;
 let disbursementSourceLabel = 'Chưa phát sinh';
-if (srcMode === 'packages' && pkgs.length > 0 && packagesDisbursed > 0) {
+if (srcMode === 'packages' && pkgs.length > 0) {
 cumulativeDisbursed = packagesDisbursed;
 disbursementSourceLabel = `Tổng hợp từ ${pkgs.length} gói thầu`;
 } else if (srcMode === 'project_summary' && directDisbursed > 0) {
@@ -1396,6 +1396,72 @@ allocatedCapital: nextAllocated,
 allocatedSource: nextAllocSource,
 disbursedAmount: nextDisbursed,
 disbursementSource: nextSource
+};
+}
+function syncProjectFromPackages(project, updatedPackages) {
+const pkgs = Array.isArray(updatedPackages) ? updatedPackages : (project?.packages || []);
+const totalProjectDisbursed = pkgs.reduce((s, pk) => s + computePackagePaymentTotals(pk).disbursed, 0);
+const byYear = {};
+let hasDatedPayments = false;
+pkgs.forEach((pk) => {
+const pays = Array.isArray(pk?.payments) ? pk.payments : [];
+if (pays.length > 0) {
+pays.forEach((pay) => {
+const amt = Number(pay?.disbursedAmount) || 0;
+const yMatch = String(pay?.date || '').match(/^(20\d{2})/);
+const y = yMatch ? Number(yMatch[1]) : new Date().getFullYear();
+if (amt > 0 || yMatch) {
+hasDatedPayments = true;
+byYear[y] = (byYear[y] || 0) + amt;
+}
+});
+} else if ((Number(pk?.disbursedValue) || 0) > 0) {
+const fallbackY = Number(String(pk?.endDate || pk?.startDate || '').slice(0, 4)) || new Date().getFullYear();
+byYear[fallbackY] = (byYear[fallbackY] || 0) + (Number(pk.disbursedValue) || 0);
+hasDatedPayments = true;
+}
+});
+const existingRecords = Array.isArray(project?.capitalYearlyRecords) ? project.capitalYearlyRecords.map((r) => ({ ...r })) : [];
+const handledYears = new Set();
+const nextRecords = existingRecords.map((rec) => {
+const y = Number(rec.year);
+if (Object.prototype.hasOwnProperty.call(byYear, y)) {
+if (!handledYears.has(y)) {
+handledYears.add(y);
+return { ...rec, disbursedYear: byYear[y] };
+}
+return { ...rec, disbursedYear: 0 };
+}
+if (project?.disbursementSource === 'packages' || rec.syncedFromPackages || hasDatedPayments) {
+return { ...rec, disbursedYear: 0 };
+}
+return rec;
+});
+Object.keys(byYear).forEach((yKey) => {
+const y = Number(yKey);
+if (!handledYears.has(y) && byYear[y] > 0) {
+nextRecords.push({
+id: `cap-pkg-${y}-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+year: y,
+capitalSource: project?.capitalSource || 'Ngân sách nhà nước',
+decisionNumber: '',
+decisionDate: '',
+allocatedYear: 0,
+disbursedYear: byYear[y],
+notes: 'Tự động đồng bộ từ Sổ Thanh toán Gói thầu',
+syncedFromPackages: true
+});
+}
+});
+const cleanedRecords = nextRecords
+.filter((r) => !(r.syncedFromPackages && (Number(r.allocatedYear) || 0) === 0 && (Number(r.disbursedYear) || 0) === 0 && !(r.decisionNumber || '').trim()))
+.sort((a, b) => Number(b.year) - Number(a.year));
+return {
+...project,
+packages: pkgs,
+capitalYearlyRecords: cleanedRecords,
+disbursedAmount: totalProjectDisbursed,
+disbursementSource: 'packages'
 };
 }
 function toLocalIsoDate(dateInput = new Date()) {
@@ -3809,7 +3875,9 @@ capitalYearlyRecords: nextCapitalRecords,
 volumeProgress: Number(form.volumeProgress) || 0,
 stage: Number(form.stage) || 1
 };
-const preferSrc = baseObj.disbursedAmount > 0 && baseObj.disbursedAmount >= yDisbNum ? 'project_summary' : (yDisbNum > 0 ? 'yearly' : baseObj.disbursementSource || 'auto');
+const initDirectDisb = Number(initialProject?.disbursedAmount) || 0;
+const keepPackagesSrc = initialProject?.disbursementSource === 'packages' && baseObj.disbursedAmount === initDirectDisb;
+const preferSrc = keepPackagesSrc ? 'packages' : (baseObj.disbursedAmount > 0 && baseObj.disbursedAmount >= yDisbNum ? 'project_summary' : (yDisbNum > 0 ? 'yearly' : baseObj.disbursementSource || 'auto'));
 onSave(nextCapitalRecords.length > 0 ? syncProjectCapitalSummary({ ...baseObj, disbursementSource: preferSrc }, { preserveHigherSummary: true, preferSource: preferSrc }) : { ...baseObj, disbursementSource: baseObj.disbursedAmount > 0 ? 'project_summary' : (baseObj.disbursementSource || 'auto') });
 };
 const isMissing = (k) => missingKeys.includes(k);
@@ -3978,7 +4046,7 @@ return (
 _h("div",{className:"fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4"},_h("div",{className:"bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200"},_h("div",{className:"bg-amber-500 text-blue-950 px-5 py-4 flex items-center justify-between"},_h("h3",{className:"font-extrabold text-sm"},"Phụ lục / Điều chỉnh HĐ — ",pkg.code),_h("button",{onClick:onClose,className:"text-blue-950 cursor-pointer"},_h(Icon,{name:"X",className:"w-5 h-5"}))),_h("form",{onSubmit:handleSubmit,className:"p-5 space-y-3 text-xs"},_h("div",{className:"grid grid-cols-2 gap-3"},_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Số Phụ lục HĐ"),_h("input",{type:"text",placeholder:"Để trống nếu chưa có số",value:form.addendumNumber,onChange:(e) => setForm({ ...form, addendumNumber: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-3 py-2"})),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Ngày ký phụ lục"),_h("input",{type:"date",value:form.signDate,onChange:(e) => setForm({ ...form, signDate: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-3 py-2"}))),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Nội dung điều chỉnh"),_h("select",{value:form.changeType,onChange:(e) => setForm({ ...form, changeType: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-3 py-2 bg-white"},_h("option",{value:"Gia hạn thời gian thực hiện hợp đồng"},"Gia hạn thời gian thực hiện hợp đồng"),_h("option",{value:"Điều chỉnh giá hợp đồng / Khối lượng phát sinh"},"Điều chỉnh giá hợp đồng / Khối lượng phát sinh"),_h("option",{value:"Điều chỉnh cả giá hợp đồng và thời gian thực hiện"},"Điều chỉnh cả giá hợp đồng và thời gian thực hiện"))),_h("div",{className:"grid grid-cols-2 gap-3"},_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Giá HĐ mới (VND)"),_h(VnCurrencyInput,{value:form.newContractValue,onChangeValue:(v) => setForm({ ...form, newContractValue: v }),className:"w-full border border-slate-300 rounded-lg px-3 py-2 font-mono font-bold"})),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Hạn HĐ mới"),_h("input",{type:"date",value:form.newEndDate,onChange:(e) => setForm({ ...form, newEndDate: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-3 py-2"}))),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"Lý do & căn cứ *"),_h("textarea",{rows:2,required:true,value:form.reason,onChange:(e) => setForm({ ...form, reason: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-3 py-2"})),_h("div",{className:"flex justify-end gap-2 pt-2"},_h("button",{type:"button",onClick:onClose,className:"px-4 py-2 rounded-xl border border-slate-300 font-semibold cursor-pointer"},"Hủy"),_h("button",{type:"submit",className:"px-5 py-2 rounded-xl bg-amber-500 text-blue-950 font-extrabold cursor-pointer"},"Lưu Phụ lục")))))
 );
 }
-function PackagePaymentsModal({ project, pkg, initialContractorId = 'ALL', onClose, onSavePayments }) {
+function PackagePaymentsModal({ project, pkg, initialContractorId = 'ALL', onClose, onSavePayments, onAutoSavePayments }) {
 const [contractors, setContractors] = useState(() => getPackageContractorsList(pkg));
 const [payments, setPayments] = useState(pkg.payments || []);
 const [filterContractorId, setFilterContractorId] = useState(initialContractorId || 'ALL');
@@ -4097,15 +4165,34 @@ next.disbursedAmount = totalOut > 0 ? totalOut : '';
 }
 return next;
 };
+const getStatsForContractor = (ctrId, payList = payments, ctrList = contractors) => {
+const priorPay = editingPaymentId ? payList.filter((p) => p.id !== editingPaymentId) : payList;
+const br = computeContractorPaymentBreakdown(pkg, priorPay, ctrList);
+return (
+br.find((c) => c.id === ctrId) ||
+br[0] || {
+contractValue: Number(pkg?.contractValue) || 0,
+accepted: 0,
+advancePaid: 0,
+advanceRecovered: 0,
+advanceBalance: 0,
+paidVolume: 0,
+disbursed: 0
+}
+);
+};
 const updateRowSmart = (patch) => {
-setRow((prev) => recomputeRowChain({ ...prev, ...patch }, priorCtrStats));
+setRow((prev) => {
+const merged = { ...prev, ...patch };
+const stats = patch.contractorId ? getStatsForContractor(patch.contractorId) : priorCtrStats;
+return recomputeRowChain(merged, stats);
+});
 };
 const handleQuickAddContractor = () => {
 if (!quickCtr.name.trim()) return;
 if (editingCtrId) {
 const updatedName = quickCtr.name.trim();
-setContractors((prev) =>
-prev.map((c) =>
+const nextCtrs = contractors.map((c) =>
 c.id === editingCtrId
 ? {
 ...c,
@@ -4115,11 +4202,11 @@ contractValue: Number(quickCtr.contractValue) || 0,
 bankAccount: quickCtr.bankAccount.trim()
 }
 : c
-)
 );
-setPayments((prev) =>
-prev.map((p) => (p.contractorId === editingCtrId ? { ...p, contractorName: updatedName } : p))
-);
+const nextPays = payments.map((p) => (p.contractorId === editingCtrId ? { ...p, contractorName: updatedName } : p));
+setContractors(nextCtrs);
+setPayments(nextPays);
+if (onAutoSavePayments) onAutoSavePayments(nextPays, nextCtrs);
 setEditingCtrId(null);
 setQuickCtr({ name: '', role: 'Thành viên liên danh', contractValue: '', bankAccount: '' });
 setShowAddCtr(false);
@@ -4132,8 +4219,10 @@ role: quickCtr.role,
 contractValue: Number(quickCtr.contractValue) || 0,
 bankAccount: quickCtr.bankAccount.trim()
 };
-setContractors((prev) => [...prev, created]);
+const nextCtrs = [...contractors, created];
+setContractors(nextCtrs);
 setRow((prev) => ({ ...prev, contractorId: created.id }));
+if (onAutoSavePayments) onAutoSavePayments(payments, nextCtrs);
 setQuickCtr({ name: '', role: 'Thành viên liên danh', contractValue: '', bankAccount: '' });
 setShowAddCtr(false);
 };
@@ -4197,9 +4286,18 @@ acceptanceNote: item.acceptanceNote || '',
 kbnnStatus: item.kbnnStatus || 'Đã giải ngân KBNN'
 });
 };
-const handleAdd = (e) => {
-e.preventDefault();
-const chosenCtr = contractors.find((c) => c.id === row.contractorId) || contractors[0];
+const hasPendingRowValues = () => {
+return Boolean(
+editingPaymentId ||
+(Number(row.acceptedAmount) || 0) > 0 ||
+(Number(row.advanceAmount) || 0) > 0 ||
+(Number(row.advanceRecovered) || 0) > 0 ||
+(Number(row.requestedPaymentAmount) || 0) > 0 ||
+(Number(row.disbursedAmount) || 0) > 0
+);
+};
+const buildPayloadFieldsFromRow = (ctrList = contractors) => {
+const chosenCtr = ctrList.find((c) => c.id === row.contractorId) || ctrList[0];
 const accNum = Number(row.acceptedAmount) || 0;
 const advNum = Number(row.advanceAmount) || 0;
 const recNum = Number(row.advanceRecovered) || 0;
@@ -4218,7 +4316,7 @@ const disbNum =
 row.disbursedAmount !== '' && row.disbursedAmount !== null && row.disbursedAmount !== undefined
 ? Number(row.disbursedAmount) || 0
 : (row.disbursedAuto ? advNum + reqNum : 0);
-const payloadFields = {
+return {
 contractorId: chosenCtr?.id || 'ctr-default',
 contractorName: chosenCtr?.name || pkg.contractor || 'Nhà thầu chính',
 phaseName: row.phaseName.trim() || `Đợt ${payments.length + 1}`,
@@ -4237,17 +4335,54 @@ voucherNo: row.voucherNo.trim(),
 acceptanceNote: (row.acceptanceNote || '').trim(),
 kbnnStatus: row.kbnnStatus
 };
+};
+const handleAdd = (e) => {
+e.preventDefault();
+const payloadFields = buildPayloadFieldsFromRow(contractors);
 if (editingPaymentId) {
 const updatedList = payments.map((p) =>
 p.id === editingPaymentId ? { ...p, ...payloadFields } : p
 );
 setPayments(updatedList);
+if (onAutoSavePayments) onAutoSavePayments(updatedList, contractors);
 resetPaymentForm(updatedList.length);
 return;
 }
 const next = [...payments, { id: `pay-${Date.now()}`, ...payloadFields }];
 setPayments(next);
+if (onAutoSavePayments) onAutoSavePayments(next, contractors);
 resetPaymentForm(next.length);
+};
+const handleCommitAllAndClose = () => {
+let finalContractors = contractors;
+let finalPayments = payments;
+if (showAddCtr && quickCtr.name.trim()) {
+if (editingCtrId) {
+const updatedName = quickCtr.name.trim();
+finalContractors = contractors.map((c) =>
+c.id === editingCtrId
+? { ...c, name: updatedName, role: quickCtr.role, contractValue: Number(quickCtr.contractValue) || 0, bankAccount: quickCtr.bankAccount.trim() }
+: c
+);
+finalPayments = finalPayments.map((p) => (p.contractorId === editingCtrId ? { ...p, contractorName: updatedName } : p));
+} else {
+finalContractors = [
+...contractors,
+{ id: `ctr-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, name: quickCtr.name.trim(), role: quickCtr.role, contractValue: Number(quickCtr.contractValue) || 0, bankAccount: quickCtr.bankAccount.trim() }
+];
+}
+}
+if (hasPendingRowValues()) {
+const payloadFields = buildPayloadFieldsFromRow(finalContractors);
+if (editingPaymentId) {
+finalPayments = finalPayments.map((p) =>
+p.id === editingPaymentId ? { ...p, ...payloadFields } : p
+);
+} else {
+finalPayments = [...finalPayments, { id: `pay-${Date.now()}`, ...payloadFields }];
+}
+}
+onSavePayments(finalPayments, finalContractors);
 };
 const preview03a = useMemo(() => {
 const acc = Number(row.acceptedAmount) || 0;
@@ -4300,7 +4435,7 @@ _h("span",{className:"px-1.5 py-0.2 rounded bg-red-600 text-white text-[9.5px] f
 _h(_F,null,_h("span",{className:"px-2 py-0.5 rounded bg-amber-400 text-blue-950 text-[10px]"},"ĐANG SỬA HỒ SƠ NGHIỆM THU"),_h("span",null,"Chỉnh sửa đợt đã nhập (",row.phaseName,")"))
 ) : (
 _h("span",null,"Thêm đợt Nghiệm thu, Thu hồi ứng (mốc 80%), Đề nghị thanh toán & Giải ngân")
-)),_h("div",{className:"flex items-center gap-2"},_h("span",{className:"font-bold text-slate-600"},"Nhà thầu thụ hưởng *:"),_h("select",{value:row.contractorId,onChange:(e) => setRow({ ...row, contractorId: e.target.value }),className:"border border-blue-400 bg-white rounded-lg px-2.5 py-1.5 font-extrabold text-blue-950"},contractors.map((c) => (
+)),_h("div",{className:"flex items-center gap-2"},_h("span",{className:"font-bold text-slate-600"},"Nhà thầu thụ hưởng *:"),_h("select",{value:row.contractorId,onChange:(e) => updateRowSmart({ contractorId: e.target.value }),className:"border border-blue-400 bg-white rounded-lg px-2.5 py-1.5 font-extrabold text-blue-950"},contractors.map((c) => (
 _h("option",{key:c.id,value:c.id},c.name," (",c.role,")")
 ))))),_h("div",{className:"p-2.5 rounded-lg bg-white border border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-slate-700"},_h("span",{className:"font-extrabold text-blue-950"},"Đầu kỳ (Mẫu 03.a/TT):"),_h("span",null,"Giá HĐ: ",_h("strong",{className:"font-mono text-blue-950"},formatCurrencyBillion(priorCtrStats.contractValue))),_h("span",null,"Mốc 80% thu hết ứng: ",_h("strong",{className:"font-mono text-indigo-900"},formatCurrencyBillion(Math.round((priorCtrStats.contractValue || 0) * 0.8)))),_h("span",null,"Dư ứng kỳ trước (Mục 1): ",_h("strong",{className:`font-mono ${priorCtrStats.advanceBalance > 0 ? 'text-red-700' : 'text-slate-600'}`},formatCurrencyBillion(priorCtrStats.advanceBalance))),_h("span",null,"LK TT KLHT kỳ trước (Mục 2): ",_h("strong",{className:"font-mono text-blue-900"},formatCurrencyBillion(priorCtrStats.paidVolume))),_h("span",null,"LK Nghiệm thu kỳ trước: ",_h("strong",{className:"font-mono text-indigo-800"},formatCurrencyBillion(priorCtrStats.accepted)))),_h("div",{className:"grid grid-cols-1 sm:grid-cols-4 gap-2.5"},_h("div",null,_h("label",{className:"font-bold text-slate-600 block mb-1"},"Tên đợt"),_h("input",{type:"text",value:row.phaseName,onChange:(e) => setRow({ ...row, phaseName: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-bold"})),_h("div",null,_h("label",{className:"font-bold text-slate-600 block mb-1"},"Ngày chứng từ"),_h("input",{type:"date",value:row.date,onChange:(e) => setRow({ ...row, date: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"})),_h("div",null,_h("label",{className:"font-bold text-slate-600 block mb-1"},"Số chứng từ / Mẫu 03.a-04.a"),_h("input",{type:"text",placeholder:"VD: GĐN-01/2026",value:row.voucherNo,onChange:(e) => setRow({ ...row, voucherNo: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"})),_h("div",null,_h("label",{className:"font-bold text-slate-600 block mb-1"},"Trạng thái KBNN (NĐ 254/2025)"),_h("select",{value:row.kbnnStatus,onChange:(e) => setRow({ ...row, kbnnStatus: e.target.value }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"},_h("option",{value:"Đang hoàn thiện hồ sơ"},"Đang hoàn thiện hồ sơ"),_h("option",{value:"Đã gửi KBNN (kiểm soát 02 ngày)"},"Đã gửi KBNN (kiểm soát 02 ngày)"),_h("option",{value:"Đã giải ngân KBNN"},"Đã giải ngân KBNN")))),_h("div",{className:"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"},_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"1. Nghiệm thu A-B kỳ này"),_h(VnCurrencyInput,{placeholder:"0",value:row.acceptedAmount,onChangeValue:(v) => updateRowSmart({ acceptedAmount: v }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono"}),_h("div",{className:"text-[9.5px] mt-0.5 text-slate-500"},"LK NT: ",formatCurrencyBillion(preview03a.cumAcceptedAfter)," (",formatVnPercent(preview03a.cumAccPct),")")),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"2. Tạm ứng mới kỳ này"),_h(VnCurrencyInput,{placeholder:"0",value:row.advanceAmount,onChangeValue:(v) => updateRowSmart({ advanceAmount: v }),className:"w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono"}),_h("div",{className:"text-[9.5px] mt-0.5 text-slate-500"},"Cộng thẳng vào Mục 5 (Thực chi KBNN)")),_h("div",null,_h("div",{className:"flex items-center justify-between gap-1 mb-1"},_h("label",{className:"font-bold text-blue-900"},"3. Thu hồi tạm ứng"),_h("select",{value:row.recoveryMode,onChange:(e) => updateRowSmart({ recoveryMode: e.target.value }),title:"Chọn công thức tính thu hồi tạm ứng theo NĐ 254/2025 & NĐ 210/2026",className:"text-[10px] font-bold text-blue-950 bg-blue-100 border border-blue-300 rounded px-1 py-0.2 cursor-pointer"},_h("option",{value:"80pct"},"Mốc 80% HĐ"),_h("option",{value:"pct"},"Theo % NT"),_h("option",{value:"full"},"Thu hết dư"),_h("option",{value:"manual"},"Nhập tay"))),_h(VnCurrencyInput,{placeholder:"0",value:row.advanceRecovered,onChangeValue:(v) => updateRowSmart({ advanceRecovered: v, recoveryMode: 'manual' }),className:"w-full border border-blue-400 rounded-lg px-2.5 py-1.5 bg-blue-50/30 font-mono font-bold text-blue-950"}),_h("div",{className:"text-[9.5px] mt-0.5 text-slate-600 leading-tight flex items-center justify-between gap-1"},row.recoveryMode === '80pct' && (
 _h("span",null,"CT: ",_h("strong",null,"NT × Tổng ứng / (80% HĐ)"))
@@ -4354,14 +4489,16 @@ return (
 _h("tr",{key:item.id,className:"hover:bg-slate-50"},_h("td",{className:"p-2.5"},_h("strong",{className:"text-slate-900"},item.phaseName),_h("div",{className:"text-[10px] text-slate-500"},formatDateVN(item.date)," ",item.voucherNo && `• ${item.voucherNo}`),item.acceptanceNote && _h("div",{className:"text-[10px] text-amber-900 italic mt-0.5"},item.acceptanceNote)),_h("td",{className:"p-2.5 font-bold text-indigo-950"},ctrLabel),_h("td",{className:"p-2.5 text-right font-mono"},formatCurrencyBillion(item.acceptedAmount)),_h("td",{className:"p-2.5 text-right font-mono text-amber-800"},formatCurrencyBillion(item.advanceAmount)),_h("td",{className:"p-2.5 text-right font-mono text-blue-800"},_h("div",null,formatCurrencyBillion(item.advanceRecovered)),recModeLabel && (Number(item.advanceRecovered) || 0) > 0 && (
 _h("div",{className:"text-[9.5px] font-sans text-blue-700"},recModeLabel)
 )),_h("td",{className:"p-2.5 text-right font-mono font-bold text-sky-900 bg-sky-50/40"},_h("div",null,formatCurrencyBillion(reqAmt)),reqModeLabel && _h("div",{className:"text-[9.5px] font-sans font-semibold text-sky-700"},reqModeLabel)),_h("td",{className:"p-2.5 text-right font-mono font-bold text-emerald-700"},formatCurrencyBillion(item.disbursedAmount)),_h("td",{className:"p-2.5"},_h("span",{className:"px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-bold"},item.kbnnStatus)),_h("td",{className:"p-2.5 text-right whitespace-nowrap"},_h("div",{className:"inline-flex items-center gap-1.5"},_h("button",{type:"button",onClick:() => handleStartEditPayment(item),className:"px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[10px] font-bold inline-flex items-center gap-0.5 cursor-pointer",title:"Sửa hồ sơ nghiệm thu / đề nghị thanh toán đợt này"},_h(Icon,{name:"Edit3",className:"w-3 h-3"})," Sửa"),_h("button",{type:"button",onClick:() => {
-setPayments((prev) => prev.filter((x) => x.id !== item.id));
-if (editingPaymentId === item.id) resetPaymentForm(Math.max(0, payments.length - 1));
+const nextAfterDel = payments.filter((x) => x.id !== item.id);
+setPayments(nextAfterDel);
+if (onAutoSavePayments) onAutoSavePayments(nextAfterDel, contractors);
+if (editingPaymentId === item.id) resetPaymentForm(nextAfterDel.length);
 },className:"text-red-500 hover:text-red-700 cursor-pointer",title:"Xóa đợt này"},_h(Icon,{name:"Trash2",className:"w-3.5 h-3.5"})))))
 );
 })
 )),visiblePayments.length > 0 && (
 _h("tfoot",{className:"bg-amber-50/80 border-t-2 border-slate-300 font-extrabold text-blue-950"},_h("tr",null,_h("td",{colSpan:"2",className:"p-2.5 text-right uppercase"},"Tổng cộng (",visiblePayments.length," đợt):"),_h("td",{className:"p-2.5 text-right font-mono"},formatCurrencyBillion(visibleSums.accepted)),_h("td",{className:"p-2.5 text-right font-mono text-amber-900"},formatCurrencyBillion(visibleSums.advance)),_h("td",{className:"p-2.5 text-right font-mono text-blue-900"},formatCurrencyBillion(visibleSums.recovered)),_h("td",{className:"p-2.5 text-right font-mono text-sky-950 bg-sky-100/60"},formatCurrencyBillion(visibleSums.requested)),_h("td",{className:"p-2.5 text-right font-mono text-emerald-900"},formatCurrencyBillion(visibleSums.disbursed)),_h("td",{colSpan:"2",className:"p-2.5"})))
-)))),_h("div",{className:"flex justify-end gap-2 pt-2 border-t border-slate-100"},_h("button",{type:"button",onClick:onClose,className:"px-4 py-2 rounded-xl border border-slate-300 font-semibold cursor-pointer"},"Đóng"),_h("button",{type:"button",onClick:() => onSavePayments(payments, contractors),className:"px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold cursor-pointer"},"Lưu Sổ Thanh toán & Cập nhật Gói thầu")))))
+)))),_h("div",{className:"flex justify-end gap-2 pt-2 border-t border-slate-100"},_h("button",{type:"button",onClick:onClose,className:"px-4 py-2 rounded-xl border border-slate-300 font-semibold cursor-pointer"},"Đóng"),_h("button",{type:"button",onClick:handleCommitAllAndClose,className:"px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold cursor-pointer"},hasPendingRowValues() ? '✓ Lưu đợt đang nhập & Đồng bộ toàn hệ thống' : 'Lưu Sổ Thanh toán & Đồng bộ toàn hệ thống')))))
 );
 }
 function PackageWeeklyReportsModal({
@@ -5173,7 +5310,7 @@ return;
 onSaveConfig({ url: url.trim(), autoSync });
 const boundHtml = getActiveHtmlOutput();
 copyTextSafe(boundHtml);
-onShowToast('Đã sao chép mã nhúng HTML SẠCH (V9.2 siêu nhẹ)! Hãy dán đè vào Google Sites và bấm Xuất bản.');
+onShowToast('Đã sao chép mã nhúng HTML SẠCH (V9.3 siêu nhẹ)! Hãy dán đè vào Google Sites và bấm Xuất bản.');
 };
 const handleDownloadBoundHtml = () => {
 if (!url.trim()) {
@@ -5186,18 +5323,18 @@ const blob = new Blob([boundHtml], { type: 'text/html;charset=utf-8' });
 const dlUrl = URL.createObjectURL(blob);
 const a = document.createElement('a');
 a.href = dlUrl;
-a.download = 'QuanLyDuAn_PhongDA2_DaKetNoiSheets_v9.2_Final.html';
+a.download = 'QuanLyDuAn_PhongDA2_DaKetNoiSheets_v9.3_Final.html';
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
 URL.revokeObjectURL(dlUrl);
-onShowToast('Đã tải xuống tệp HTML V9.2 sạch đã gắn cố định kết nối Google Sheets.');
+onShowToast('Đã tải xuống tệp HTML V9.3 sạch đã gắn cố định kết nối Google Sheets.');
 };
 return (
 _h("div",{className:"fixed inset-0 bg-slate-900/60 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"},_h("div",{className:"bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-4 sm:my-6"},_h("div",{className:"bg-emerald-900 text-white px-5 py-4 flex items-center justify-between gap-2"},_h("h3",{className:"font-extrabold text-sm flex items-center gap-2"},_h(Icon,{name:"Cloud",className:"w-4 h-4 text-emerald-300"})," Kết nối Google Sheets & Quản trị Mã nhúng"),_h("div",{className:"flex items-center gap-2"},_h("button",{type:"button",onClick:() => { setCodeUnlocked(false); setShowEmbedEditor(false); setEmbedDraft(''); },className:"px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer",title:"Khóa lại khu vực mã nhúng ngay"},_h(Icon,{name:"Lock",className:"w-3.5 h-3.5"})," Khóa lại"),_h("button",{onClick:onClose,className:"text-emerald-200 hover:text-white cursor-pointer"},_h(Icon,{name:"X",className:"w-5 h-5"})))),_h("div",{className:"p-5 space-y-4 text-xs max-h-[82vh] overflow-y-auto"},_h("div",{className:"p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1"},_h("strong",null,"Hướng dẫn kích hoạt lưu vĩnh viễn & dùng chung cho cả 12 cán bộ (100% miễn phí):"),_h("ol",{className:"list-decimal ml-4 space-y-0.5"},_h("li",null,"Mở ",_h("b",null,"sheets.new")," tạo trang tính → vào ",_h("b",null,"Tiện ích mở rộng → Apps Script")," → dán mã ",_h("code",null,"Code.gs")," bên dưới."),_h("li",null,"Bấm ",_h("b",null,"Triển khai (Deploy) → Ứng dụng web (Web app)")," → Thực thi dưới dạng: ",_h("b",null,"Tôi"),", Quyền truy cập: ",_h("b",null,"Bất kỳ ai"),"."),_h("li",null,"Dán đường dẫn ",_h("code",null,"https://script.google.com/macros/s/.../exec")," vào ô dưới đây rồi bấm ",_h("b",null,"Lưu kết nối"),"."),_h("li",null,_h("strong",null,"Khi dùng Google Sites:")," Bấm ",_h("b",null,"\"Sao chép mã HTML đã gắn link\"")," và dán đè vào Google Sites rồi bấm ",_h("b",null,"Xuất bản"),"."))),_h("div",null,_h("label",{className:"font-bold text-slate-700 block mb-1"},"URL Ứng dụng web Google Apps Script:"),_h("input",{type:"url",placeholder:"https://script.google.com/macros/s/.../exec",value:url,onChange:(e) => setUrl(e.target.value),className:"w-full border border-slate-300 rounded-xl px-3 py-2 font-mono text-blue-950"}),_h("label",{className:"inline-flex items-center gap-2 mt-2 font-semibold text-slate-700 cursor-pointer"},_h("input",{type:"checkbox",checked:autoSync,onChange:(e) => setAutoSync(e.target.checked),className:"w-4 h-4 accent-emerald-700"}),_h("span",null,"Tự động đồng bộ 2 chiều ngay khi có thay đổi"))),_h("div",{className:"flex flex-wrap items-center gap-2"},_h("button",{onClick:() => { onSaveConfig({ url: url.trim(), autoSync }); onShowToast('Đã lưu cấu hình kết nối Google Sheets.'); },className:"px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer"},"Lưu kết nối"),url.trim() && (
 _h(_F,null,_h("button",{onClick:() => onPushNow(null, true),className:"px-3.5 py-2 rounded-xl bg-blue-900 text-white font-bold cursor-pointer"},"Đẩy dữ liệu lên Sheet"),_h("button",{onClick:() => onPullNow(false),className:"px-3.5 py-2 rounded-xl bg-slate-800 text-white font-bold cursor-pointer"},"Tải dữ liệu từ Sheet"))
 ),lastSyncTime && _h("span",{className:"text-[11px] text-slate-500"},"Đồng bộ gần nhất: ",lastSyncTime," (",cloudStatus,")")),url.trim() && (
-_h("div",{className:"p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2.5"},_h("div",{className:"flex flex-wrap items-center justify-between gap-2"},_h("div",{className:"text-[11px] text-amber-950"},_h("strong",null,"Mã nhúng HTML Google Sites (V9.2 đã biên dịch sẵn — chạy cực nhanh trên điện thoại):")),_h("div",{className:"flex flex-wrap gap-2"},_h("button",{type:"button",onClick:handleToggleEmbedEditor,className:"px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-bold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Edit3",className:"w-3.5 h-3.5"})," ",showEmbedEditor ? 'Ẩn trình sửa mã' : 'Xem / Sửa mã nhúng'),_h("button",{type:"button",onClick:handleCopyBoundHtml,className:"px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-blue-950 font-extrabold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Copy",className:"w-3.5 h-3.5"})," Sao chép mã HTML"),_h("button",{type:"button",onClick:handleDownloadBoundHtml,className:"px-3 py-1.5 rounded-lg bg-white border border-amber-400 hover:bg-amber-100 text-amber-950 font-bold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Download",className:"w-3.5 h-3.5"})," Tải file .html"))),showEmbedEditor && (
+_h("div",{className:"p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2.5"},_h("div",{className:"flex flex-wrap items-center justify-between gap-2"},_h("div",{className:"text-[11px] text-amber-950"},_h("strong",null,"Mã nhúng HTML Google Sites (V9.3 đã biên dịch sẵn — chạy cực nhanh trên điện thoại):")),_h("div",{className:"flex flex-wrap gap-2"},_h("button",{type:"button",onClick:handleToggleEmbedEditor,className:"px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-bold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Edit3",className:"w-3.5 h-3.5"})," ",showEmbedEditor ? 'Ẩn trình sửa mã' : 'Xem / Sửa mã nhúng'),_h("button",{type:"button",onClick:handleCopyBoundHtml,className:"px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-blue-950 font-extrabold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Copy",className:"w-3.5 h-3.5"})," Sao chép mã HTML"),_h("button",{type:"button",onClick:handleDownloadBoundHtml,className:"px-3 py-1.5 rounded-lg bg-white border border-amber-400 hover:bg-amber-100 text-amber-950 font-bold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Download",className:"w-3.5 h-3.5"})," Tải file .html"))),showEmbedEditor && (
 _h("div",{className:"space-y-1.5"},_h("div",{className:"flex items-center justify-between text-[11px] text-slate-700"},_h("span",null,"Chỉnh sửa trực tiếp mã nhúng HTML trước khi sao chép / tải về (",Math.round(embedDraft.length / 1024)," KB):"),_h("button",{type:"button",onClick:() => setEmbedDraft(buildCleanEmbedHtml(url, autoSync)),className:"text-blue-800 font-bold underline cursor-pointer"},"Tạo lại mã gốc sạch")),_h("textarea",{rows:8,value:embedDraft,onChange:(e) => setEmbedDraft(e.target.value),className:"w-full font-mono text-[10.5px] bg-slate-900 text-amber-200 border border-slate-700 rounded-xl p-3"}))
 ))
 ),_h("div",{className:"space-y-1.5 pt-2 border-t border-slate-200"},_h("div",{className:"flex items-center justify-between"},_h("strong",{className:"text-slate-800"},"Mã nguồn Google Apps Script (Code.gs - Bản hỗ trợ đa thiết bị & giữ phiên 3 tiếng):"),_h("button",{onClick:() => { copyTextSafe(GOOGLE_APPS_SCRIPT_CODE); onShowToast('Đã sao chép toàn bộ mã Code.gs!'); },className:"px-3 py-1 rounded-lg bg-slate-900 text-white font-bold flex items-center gap-1 cursor-pointer"},_h(Icon,{name:"Copy",className:"w-3.5 h-3.5"})," Sao chép Code.gs")),_h("pre",{className:"bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10.5px] overflow-x-auto max-h-44"},GOOGLE_APPS_SCRIPT_CODE)))))
@@ -5246,7 +5383,7 @@ onShowToast('Đã lưu URL kết nối và cập nhật lại mã nhúng HTML!')
 const handleCopyHtml = () => {
 const out = embedCodeDraft.trim() || buildCleanEmbedHtml(urlDraft, autoSyncDraft);
 copyTextSafe(out);
-onShowToast('Đã sao chép mã nhúng HTML (V9.2)! Dán vào Google Sites và bấm Xuất bản.');
+onShowToast('Đã sao chép mã nhúng HTML (V9.3)! Dán vào Google Sites và bấm Xuất bản.');
 };
 const handleDownloadHtml = () => {
 const out = embedCodeDraft.trim() || buildCleanEmbedHtml(urlDraft, autoSyncDraft);
@@ -5254,12 +5391,12 @@ const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
 const dlUrl = URL.createObjectURL(blob);
 const a = document.createElement('a');
 a.href = dlUrl;
-a.download = 'QuanLyDuAn_PhongDA2_DaKetNoiSheets_v9.2_Final.html';
+a.download = 'QuanLyDuAn_PhongDA2_DaKetNoiSheets_v9.3_Final.html';
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
 URL.revokeObjectURL(dlUrl);
-onShowToast('Đã tải tệp mã nhúng HTML V9.2.');
+onShowToast('Đã tải tệp mã nhúng HTML V9.3.');
 };
 return (
 _h("div",{className:"p-4 rounded-xl bg-amber-50/70 border border-amber-300 space-y-3"},_h("div",{className:"flex flex-wrap items-center justify-between gap-2"},_h("div",null,_h("h3",{className:"font-extrabold text-sm text-amber-950 flex items-center gap-1.5"},_h(Icon,{name:"Lock",className:"w-4 h-4 text-amber-700"}),"Bảo mật Lớp 2 — Xem & Chỉnh sửa Mã nhúng (Google Sites / HTML & Code.gs)"),_h("p",{className:"text-[11px] text-amber-900 mt-0.5"},"Yêu cầu xác thực mật khẩu bảo vệ mỗi khi Admin vào xem hoặc chỉnh sửa mã nhúng; tự động khóa lại khi rời tab Cấu hình.")),unlocked && (
@@ -5501,7 +5638,6 @@ try {
 await fetch(cfg.url, {
 method: 'POST',
 mode: 'no-cors',
-keepalive: true,
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify(sheetsBody)
 });
@@ -5578,6 +5714,10 @@ const res = await fetch(`${targetUrl}${sep}t=${Date.now()}`, fetchOpts);
 if (abortTimer) clearTimeout(abortTimer);
 const json = await res.json();
 if (json && json.ok && json.payload) {
+if (silent && hasLocalUserMutationRef.current) {
+setCloudStatus('synced');
+return true;
+}
 applyRemotePayload(json.payload, true);
 const nowStr = new Date().toLocaleTimeString('vi-VN');
 setLastSyncTime(nowStr);
@@ -5613,12 +5753,12 @@ pushToCloud(override, false, false);
 }
 };
 const commitProjects = (updater) => {
-setProjects((prev) => {
-const next = typeof updater === 'function' ? updater(prev) : updater;
+const prevList = Array.isArray(latestStateRef.current.projects) ? latestStateRef.current.projects : [];
+const next = typeof updater === 'function' ? updater(prevList) : updater;
+latestStateRef.current = { ...latestStateRef.current, projects: next };
+setProjects(next);
 safeStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(next));
 markSavedNow({ projects: next });
-return next;
-});
 };
 const commitTasks = (updater) => {
 setTasks((prev) => {
@@ -5841,7 +5981,12 @@ stageFilter: st.stageFilter
 })],
 { type: 'text/plain;charset=utf-8' }
 );
+if (blob.size < 60000) {
 navigator.sendBeacon(st.cloudConfig.url, blob);
+} else {
+const sessBlob = new Blob([JSON.stringify({ sessionOnly: true, sessionUpdate: { deviceKey: DEVICE_KEY, session: { userId: currentUserId, lastActiveAt: Date.now(), activeTab: st.activeTab, expandedProjectId: st.expandedProjectId, stageFilter: st.stageFilter } } })], { type: 'text/plain;charset=utf-8' });
+navigator.sendBeacon(st.cloudConfig.url, sessBlob);
+}
 } catch (e) {}
 }
 };
@@ -6379,12 +6524,17 @@ const remainingDisbursed = remainingPackages.reduce(
 );
 const deletedDisbursed = computePackagePaymentTotals(pkg).disbursed;
 const wasFromPackages = p.disbursementSource === 'packages' || deletedDisbursed > 0;
+if (wasFromPackages) {
+const synced = syncProjectFromPackages({ ...p, legalFiles: updatedLegalFiles }, remainingPackages);
+return {
+...synced,
+disbursementSource: remainingPackages.length > 0 && remainingDisbursed > 0 ? 'packages' : 'auto'
+};
+}
 return {
 ...p,
 packages: remainingPackages,
-legalFiles: updatedLegalFiles,
-disbursedAmount: wasFromPackages ? remainingDisbursed : p.disbursedAmount,
-disbursementSource: remainingPackages.length > 0 && remainingDisbursed > 0 ? 'packages' : (p.disbursementSource === 'packages' ? 'auto' : p.disbursementSource)
+legalFiles: updatedLegalFiles
 };
 })
 );
@@ -6735,7 +6885,7 @@ _h("div",{className:"bg-white rounded-2xl border border-slate-200 shadow-xs p-5 
 commitProjects((prev) =>
 prev.map((p) =>
 p.id === project.id
-? { ...p, disbursedAmount: capMetrics.packagesDisbursed, disbursementSource: 'packages' }
+? syncProjectFromPackages(p, p.packages || [])
 : p
 )
 );
@@ -7264,17 +7414,20 @@ addenda: [{ id: `ad-${Date.now()}`, ...ad }, ...(it.addenda || [])]
 setAddendumModal({ open: false, project: null, pkg: null });
 showToast(`Đã lưu Phụ lục cho ${addendumModal.pkg.code}.`);
 }})
-),paymentsModal.open && paymentsModal.project && paymentsModal.pkg && (
-_h(PackagePaymentsModal,{project:paymentsModal.project,pkg:paymentsModal.pkg,initialContractorId:paymentsModal.contractorId || 'ALL',onClose:() => setPaymentsModal({ open: false, project: null, pkg: null, contractorId: 'ALL' }),onSavePayments:(newPayments, updatedContractors) => {
+),paymentsModal.open && paymentsModal.project && paymentsModal.pkg && (() => {
+const liveProj = projects.find((p) => p.id === paymentsModal.project.id) || paymentsModal.project;
+const livePkg = (liveProj.packages || []).find((it) => it.id === paymentsModal.pkg.id) || paymentsModal.pkg;
+const persistPackagePayments = (newPayments, updatedContractors, closeAfter = false) => {
 const cleanInputCtrs = Array.isArray(updatedContractors) && updatedContractors.length > 0
 ? updatedContractors
-: (Array.isArray(paymentsModal.pkg.contractors) ? paymentsModal.pkg.contractors : []);
-const totals = computePackagePaymentTotals({ ...paymentsModal.pkg, contractors: cleanInputCtrs, payments: newPayments });
+: (Array.isArray(livePkg.contractors) ? livePkg.contractors : []);
+const totals = computePackagePaymentTotals({ ...livePkg, contractors: cleanInputCtrs, payments: newPayments });
+const ctrSumContract = cleanInputCtrs.reduce((s, c) => s + (Number(c.contractValue) || 0), 0);
 commitProjects((prev) =>
 prev.map((p) => {
-if (p.id !== paymentsModal.project.id) return p;
+if (p.id !== liveProj.id) return p;
 const updatedPackages = (p.packages || []).map((it) => {
-if (it.id !== paymentsModal.pkg.id) return it;
+if (it.id !== livePkg.id) return it;
 const nextCtrs = cleanInputCtrs.length > 0 ? cleanInputCtrs : it.contractors;
 const nextCtrLabel =
 Array.isArray(nextCtrs) && nextCtrs.length > 1
@@ -7284,6 +7437,7 @@ return {
 ...it,
 contractors: nextCtrs,
 contractor: nextCtrLabel,
+contractValue: ctrSumContract > 0 ? ctrSumContract : it.contractValue,
 payments: newPayments,
 acceptedValue: totals.accepted,
 advancePaid: totals.advancePaid,
@@ -7292,19 +7446,20 @@ requestedPaymentValue: totals.requestedPayment,
 disbursedValue: totals.disbursed
 };
 });
-const totalProjectDisbursed = updatedPackages.reduce((s, pk) => s + computePackagePaymentTotals(pk).disbursed, 0);
-return {
-...p,
-packages: updatedPackages,
-disbursedAmount: totalProjectDisbursed,
-disbursementSource: 'packages'
-};
+return syncProjectFromPackages(p, updatedPackages);
 })
 );
+if (closeAfter) {
 setPaymentsModal({ open: false, project: null, pkg: null, contractorId: 'ALL' });
-showToast(`Đã lưu Sổ Nghiệm thu, Tạm ứng & Giải ngân theo từng nhà thầu cho ${paymentsModal.pkg.code}.`);
-}})
-),weeklyReportModal.open && weeklyReportModal.project && weeklyReportModal.pkg && (() => {
+showToast(`Đã lưu & đồng bộ Sổ Thanh toán ${livePkg.code} sang Dự án, Nguồn vốn theo năm, Dashboard và Google Sheets!`);
+} else {
+showToast(`Đã tự động lưu & đồng bộ đợt thanh toán cho ${livePkg.code}.`);
+}
+};
+return (
+_h(PackagePaymentsModal,{project:liveProj,pkg:livePkg,initialContractorId:paymentsModal.contractorId || 'ALL',onClose:() => setPaymentsModal({ open: false, project: null, pkg: null, contractorId: 'ALL' }),onAutoSavePayments:(newPayments, updatedContractors) => persistPackagePayments(newPayments, updatedContractors, false),onSavePayments:(newPayments, updatedContractors) => persistPackagePayments(newPayments, updatedContractors, true)})
+);
+})(),weeklyReportModal.open && weeklyReportModal.project && weeklyReportModal.pkg && (() => {
 const liveProj = projects.find((p) => p.id === weeklyReportModal.project.id) || weeklyReportModal.project;
 const livePkg = (liveProj.packages || []).find((it) => it.id === weeklyReportModal.pkg.id) || weeklyReportModal.pkg;
 return (
@@ -7524,7 +7679,7 @@ rootEl
       function bootApp() {
         if (typeof loadInitialSessionState !== 'function') {
           setBootProgress(100, 'Lỗi nạp lõi dữ liệu (pda2-core-js).', '#fca5a5');
-          showBootRetry('Mã nhúng có thể bị cắt bớt hoặc lỗi khi dán vào Google Sites. Vui lòng sao chép lại toàn bộ tệp V9.2 Final và bấm Lưu.');
+          showBootRetry('Mã nhúng có thể bị cắt bớt hoặc lỗi khi dán vào Google Sites. Vui lòng sao chép lại toàn bộ tệp V9.3 Final và bấm Lưu.');
           return;
         }
         if (typeof window.__PDA2_INIT_UI__ !== 'function') {
