@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=AMiCTDQa0cqK_NgMroD4jEszy2tKxm7SC-pEVB9TErrMKp5Ot_NZuxyB6PLAv4os_WaOJCERqKXw60DcfUkdBtgDlqsdk_X1rxfRcf-7dZd4Aisq32vmNtypGbJZ_ULVJ6_iP9VVZ64LjTt_XMQg14WSpChZpO1Q0K7bVYOmuYLl9pnz2pM987hFAmrG2x05zNkKvKEfSDTZDcFAQBPXZv8b4gALHZIRy2ZRBtaTAiIiUvKXfegoQv1MWSX4ZmiNL7GmUZ1FhtTT8i_nktwdYkUNsEba_MO1VO3TKFHt91p16500PVKiWnQeoZ1NwfWou_70MJNMM9sbhMeHwJKv_V7ZqYbrIBtyusKEGVPmIWHPVtGfOAn8HZpQfrg0UZ1s" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMU1USmpZVFEzTnpsbE9HTXdNelZrTURBd05qWXlNVFJoTVRSaE5EUTRZekEyTXpobU9UWXdaall6TmpaaE9UQVNDeElIRU1ETzU3SHRDaGdCJmZpbGVuYW1lPVF1YW5MeUR1QW5fUGhvbmdEQTJfRGFLZXROb2lTaGVldHNfdjkuMl9GaW5hbC5odG1sJm9waT0xMDMxMzUwNTA"/><script async src="https://cdn.tailwindcss.com"></script>
+  <script async src="https://cdn.tailwindcss.com"></script>
   <style id="pda2-base-style">
     html, body {
       max-width: 100%;
@@ -385,7 +385,13 @@ const docClone = document.documentElement.cloneNode(true);
 docClone.querySelectorAll('style').forEach((st) => {
 if (st.id !== 'pda2-base-style') st.remove();
 });
+docClone.querySelectorAll('link').forEach((lk) => {
+const href = lk.getAttribute('href') || '';
+if (/kaspersky-labs\.com|gc\.kis/i.test(href)) lk.remove();
+});
 docClone.querySelectorAll('script').forEach((sc) => {
+const src = sc.getAttribute('src') || '';
+if (/kaspersky-labs\.com|gc\.kis/i.test(src)) { sc.remove(); return; }
 const isDyn = sc.getAttribute('data-pda2-dynamic') === 'true';
 const keep = !isDyn && (sc.hasAttribute('src') || sc.getAttribute('data-pda2-keep') === 'true');
 if (!keep) sc.remove();
